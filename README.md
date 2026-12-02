@@ -7,6 +7,8 @@
 [![Database](https://img.shields.io/badge/MySQL%20%7C%20H2-8.0%2B-green.svg)](https://www.mysql.com/)
 [![License](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
 
+Escanor is a Java web application for monitoring residential solar installations. It provides homeowner and administrator dashboards for solar production, household consumption, battery storage, registered devices, and system alerts. A background simulator supplies changing telemetry for local demonstrations.
+
 Escanor is an enterprise-grade Java web application engineered for monitoring and optimizing residential solar installations. Built on clean MVC architectural principles, Escanor empowers homeowners with real-time solar generation tracking, intelligent load-curtailment recommendations, battery autonomy diagnostics, Time-of-Use tariff insights, and sustainability analytics. Administrators benefit from device fleet management, hardware health scoring, and service ticket dispatch tracking.
 
 ---
