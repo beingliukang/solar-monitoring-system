@@ -57,6 +57,11 @@ a:hover {
   color: var(--solar-amber);
 }
 
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--solar-amber) 55%, transparent);
+  outline-offset: 2px;
+}
+
 /* Form Controls */
 input, select, textarea {
   font-family: var(--font-body);
@@ -73,7 +78,7 @@ input, select, textarea {
 
 input:focus, select:focus, textarea:focus {
   border-color: var(--solar-amber);
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--solar-amber) 18%, transparent);
   background-color: var(--bg-surface);
 }
 
@@ -96,7 +101,7 @@ label {
   font-size: 0.9rem;
   font-weight: 600;
   padding: 0.6rem 1.35rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   border: 1px solid transparent;
   cursor: pointer;
   text-decoration: none;
@@ -111,11 +116,11 @@ label {
 .btn-primary {
   background: var(--gradient-sunrise);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+  box-shadow: 0 3px 10px rgba(198, 106, 18, 0.18);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
+  box-shadow: 0 5px 14px rgba(198, 106, 18, 0.24);
   transform: translateY(-1px);
   color: #ffffff;
 }

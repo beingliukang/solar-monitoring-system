@@ -9,12 +9,12 @@ window.SolarCharts = {
 
     getGridColor() {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        return isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.06)';
+        return isDark ? 'rgba(245, 241, 231, 0.09)' : 'rgba(37, 40, 34, 0.08)';
     },
 
     getTextColor() {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        return isDark ? '#94a3b8' : '#64748b';
+        return isDark ? '#c9cbbf' : '#5d6257';
     },
 
     /**
@@ -30,9 +30,9 @@ window.SolarCharts = {
         }
 
         const gradient = ctx.createLinearGradient(0, 0, 0, 300);
-        gradient.addColorStop(0, 'rgba(245, 158, 11, 0.45)');
-        gradient.addColorStop(0.7, 'rgba(251, 113, 133, 0.12)');
-        gradient.addColorStop(1, 'rgba(245, 158, 11, 0.0)');
+        gradient.addColorStop(0, 'rgba(217, 139, 38, 0.38)');
+        gradient.addColorStop(0.7, 'rgba(115, 129, 107, 0.10)');
+        gradient.addColorStop(1, 'rgba(217, 139, 38, 0.0)');
 
         const chart = new Chart(ctx, {
             type: 'line',
@@ -41,13 +41,13 @@ window.SolarCharts = {
                 datasets: [{
                     label: 'Solar Output (kW)',
                     data: dataPoints,
-                    borderColor: '#f59e0b',
+                    borderColor: '#c66a12',
                     borderWidth: 3,
                     backgroundColor: gradient,
                     fill: true,
                     tension: 0.4,
                     pointBackgroundColor: '#ffffff',
-                    pointBorderColor: '#f59e0b',
+                    pointBorderColor: '#c66a12',
                     pointBorderWidth: 2,
                     pointRadius: 4,
                     pointHoverRadius: 6
@@ -59,7 +59,7 @@ window.SolarCharts = {
                 plugins: {
                     legend: { display: false },
                     tooltip: {
-                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                        backgroundColor: 'rgba(37, 40, 34, 0.94)',
                         titleFont: { family: "'Space Grotesk', sans-serif", weight: 'bold' },
                         bodyFont: { family: "'Inter', sans-serif" },
                         padding: 10,
@@ -100,12 +100,12 @@ window.SolarCharts = {
         }
 
         const prodGrad = ctx.createLinearGradient(0, 0, 0, 320);
-        prodGrad.addColorStop(0, 'rgba(245, 158, 11, 0.35)');
-        prodGrad.addColorStop(1, 'rgba(245, 158, 11, 0.0)');
+        prodGrad.addColorStop(0, 'rgba(217, 139, 38, 0.30)');
+        prodGrad.addColorStop(1, 'rgba(217, 139, 38, 0.0)');
 
         const consGrad = ctx.createLinearGradient(0, 0, 0, 320);
-        consGrad.addColorStop(0, 'rgba(2, 132, 199, 0.25)');
-        consGrad.addColorStop(1, 'rgba(2, 132, 199, 0.0)');
+        consGrad.addColorStop(0, 'rgba(57, 114, 122, 0.22)');
+        consGrad.addColorStop(1, 'rgba(57, 114, 122, 0.0)');
 
         const chart = new Chart(ctx, {
             type: 'line',
@@ -115,7 +115,7 @@ window.SolarCharts = {
                     {
                         label: 'Solar Production (kW)',
                         data: prodData,
-                        borderColor: '#f59e0b',
+                        borderColor: '#c66a12',
                         borderWidth: 2.5,
                         backgroundColor: prodGrad,
                         fill: true,
@@ -125,7 +125,7 @@ window.SolarCharts = {
                     {
                         label: 'Home Load (kW)',
                         data: consData,
-                        borderColor: '#0284c7',
+                        borderColor: '#39727a',
                         borderWidth: 2.5,
                         backgroundColor: consGrad,
                         fill: true,

@@ -1,0 +1,30 @@
+# Escanor — Manual Quality Assurance & Verification Test Cases
+
+This document details comprehensive manual test scenarios, validation steps, and verification matrices for **Escanor — Intelligent Solar Energy Monitoring System**.
+
+---
+
+## Test Scenario Matrix
+
+| ID | Module | Scenario / Flow | Preconditions | Input / Steps | Expected Result | Status |
+|:---|:---|:---|:---|:---|:---|:---:|
+| **TC-01** | Authentication | Valid Homeowner Sign-in | Server running on port 8080 | 1. Navigate to `/login`<br>2. Enter `alice@solar.local` / `user123`<br>3. Submit form | Authenticates successfully; establishes session; redirects to `/homeowner/dashboard`. | ✅ Pass |
+| **TC-02** | Authentication | Valid Administrator Sign-in | Server running on port 8080 | 1. Navigate to `/login`<br>2. Enter `admin@solar.local` / `admin123`<br>3. Submit form | Authenticates successfully; establishes session with `Role.ADMIN`; redirects to `/admin/dashboard`. | ✅ Pass |
+| **TC-03** | Authentication | Invalid Credentials Handling | Server running on port 8080 | 1. Navigate to `/login`<br>2. Enter `admin@solar.local` with wrong password `badpass`<br>3. Submit form | Rejects authentication; displays flash error: *"Invalid email or password"*; prevents session creation. | ✅ Pass |
+| **TC-04** | Role Authorization | RBAC Hierarchy Protection | Homeowner logged in | 1. Log in as `alice@solar.local`<br>2. Attempt direct URL navigation to `/admin/dashboard` or `/admin/tariffs` | `RoleFilter` intercepts request; denies access with flash notice; redirects back to `/homeowner/dashboard`. | ✅ Pass |
+| **TC-05** | Security | CSRF Protection Validation | Authenticated user | 1. Attempt POST to `/admin/tariffs` or `/homeowner/recommendations` without valid `csrfToken` parameter | `CsrfFilter` intercepts request; responds with `403 Forbidden`; rejects database mutation. | ✅ Pass |
+| **TC-06** | Smart Planner | Solar Surge Rule Trigger | Solar generation > consumption + 1.2 kW | 1. Telemetry records high photovoltaic output<br>2. Open `/homeowner/recommendations` | Smart Energy Planner generates: *"Solar production is high; charge the battery now."* Displays estimated financial savings. | ✅ Pass |
+| **TC-07** | Smart Planner | Peak Tariff Approaching Trigger | System time within 60m of Peak window | 1. Afternoon peak window active or approaching<br>2. Open `/homeowner/recommendations` | Planner generates: *"Peak tariff starts soon; reduce non-essential load."* Displays rate differential and actionable advice. | ✅ Pass |
+| **TC-08** | Smart Planner | Battery Reserve Protection Trigger | Storage SoC < 20% | 1. Primary battery charge drops to 18%<br>2. Open `/homeowner/dashboard` or recommendations | Planner generates: *"Battery reserve is below 20%; preserve stored energy."* with High priority badge. | ✅ Pass |
+| **TC-09** | Smart Planner | Offline Hardware Maintenance Trigger | Device status is `OFFLINE` | 1. Device `DEV-SP-004` marked `OFFLINE`<br>2. Open `/homeowner/recommendations` | Planner generates: *"Device DEV-SP-004 is offline; schedule maintenance."* Displays diagnostic reason. | ✅ Pass |
+| **TC-10** | Smart Planner | Action Lifecycle: Dismiss & View | Recommendation active | 1. Click "Dismiss" on recommendation card | Submits POST with CSRF; updates status to `DISMISSED`; disappears from active view into history. | ✅ Pass |
+| **TC-11** | Sustainability | Daily / Monthly Aggregations | Telemetry recorded | 1. Navigate to `/homeowner/sustainability`<br>2. Select *"Last 7 Days"* or *"Last 30 Days"* | Aggregates solar generation, grid consumption, self-consumption %, and CO2 avoided; renders Chart.js charts. | ✅ Pass |
+| **TC-12** | Sustainability | Custom Date Range Filtering | Telemetry recorded | 1. Enter custom start and end dates<br>2. Click *"Filter"* | Controller filters `energy_summaries` table to exact range; recalculates totals and tree equivalents. | ✅ Pass |
+| **TC-13** | Tariff Management | Admin Create Tariff Period | Logged in as Admin | 1. Go to `/admin/tariffs`<br>2. Click *"Create Tariff Period"*<br>3. Enter valid name, times, rate, and category<br>4. Submit | Inserts into `tariff_periods`; displays success toast; immediately available in recommendation engine. | ✅ Pass |
+| **TC-14** | Tariff Management | Form Validation Rejection | Logged in as Admin | 1. Submit tariff with negative rate (`-0.10`) or empty name | Form validation halts submission; server-side `ValidationUtil` rejects with descriptive error. | ✅ Pass |
+| **TC-15** | Maintenance Center | Fleet Health Score Matrix | Logged in as Admin | 1. Go to `/admin/maintenance` | Displays fleet health matrix (0-100); offline units show `< 50` Critical; healthy units show `> 90` Excellent. | ✅ Pass |
+| **TC-16** | Maintenance Center | Service Ticket Lifecycle | Logged in as Admin | 1. Click *"Log Maintenance Ticket"*<br>2. Assign to technician and save<br>3. Update status from `OPEN` &rarr; `RESOLVED` | Generates unique `TCK-YYYYMMDD-XXXX` code; updates resolved timestamp on resolution. | ✅ Pass |
+| **TC-17** | Maintenance Center | Device Detail & Timeline | Logged in as Admin | 1. Click *"Inspect"* on any device row | Displays hardware specifications, health score breakdown, telemetry stream, and ticket history. | ✅ Pass |
+| **TC-18** | UI/UX & Responsive | 360px Mobile Viewport | Mobile device / DevTools | 1. Resize browser width to 360px<br>2. Inspect dashboard, tables, and modals | Sidebar collapses into off-canvas menu; cards stack vertically; tables scroll horizontally with zero layout break. | ✅ Pass |
+| **TC-19** | UI/UX & Responsive | 768px Tablet Viewport | Tablet device / DevTools | 1. Resize browser to 768px | 2-column KPI grid reflows gracefully; charts resize responsively without distortion. | ✅ Pass |
+| **TC-20** | UI/UX & Responsive | Accessible Contrast & Theme | Light and dark themes | 1. Toggle theme using topbar button | WCAG AA contrast ratios preserved across cards, text, and status chips; color not used as sole differentiator. | ✅ Pass |

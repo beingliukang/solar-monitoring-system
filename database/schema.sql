@@ -88,3 +88,77 @@ CREATE TABLE IF NOT EXISTS system_settings (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 7. Tariff Periods Table
+-- Time-of-Use electricity pricing schedule (Off-Peak, Standard, Peak)
+CREATE TABLE IF NOT EXISTS tariff_periods (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    rate_per_kwh DECIMAL(6,4) NOT NULL,
+    category VARCHAR(20) NOT NULL DEFAULT 'STANDARD', -- 'OFF_PEAK', 'STANDARD', 'PEAK'
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_tariff_active (is_active),
+    INDEX idx_tariff_category (category)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 8. Energy Summaries Table
+-- Daily rollups of production, consumption, battery flow, costs, savings, and sustainability metrics
+CREATE TABLE IF NOT EXISTS energy_summaries (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    owner_id BIGINT NOT NULL,
+    summary_date DATE NOT NULL,
+    solar_generated_kwh DECIMAL(10,3) NOT NULL DEFAULT 0.000,
+    grid_consumed_kwh DECIMAL(10,3) NOT NULL DEFAULT 0.000,
+    battery_charge_kwh DECIMAL(10,3) NOT NULL DEFAULT 0.000,
+    battery_discharge_kwh DECIMAL(10,3) NOT NULL DEFAULT 0.000,
+    estimated_cost DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    estimated_savings DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    self_consumption_pct DECIMAL(5,2) NOT NULL DEFAULT 0.00,
+    co2_avoided_kg DECIMAL(10,3) NOT NULL DEFAULT 0.000,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_owner_date (owner_id, summary_date),
+    FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE CASCADE,
+    INDEX idx_summary_owner_date (owner_id, summary_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 9. Recommendations Table
+-- Smart Energy Planner actionable rule-based recommendations
+CREATE TABLE IF NOT EXISTS recommendations (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    device_id BIGINT NULL,
+    rule_code VARCHAR(50) NOT NULL,
+    title VARCHAR(150) NOT NULL,
+    reason TEXT NOT NULL,
+    priority VARCHAR(20) NOT NULL DEFAULT 'MEDIUM', -- 'LOW', 'MEDIUM', 'HIGH'
+    category VARCHAR(30) NOT NULL DEFAULT 'EFFICIENCY', -- 'EFFICIENCY', 'BATTERY', 'TARIFF', 'MAINTENANCE'
+    estimated_savings DECIMAL(8,2) DEFAULT 0.00,
+    status VARCHAR(20) NOT NULL DEFAULT 'NEW', -- 'NEW', 'VIEWED', 'DISMISSED'
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (device_id) REFERENCES devices(id) ON DELETE SET NULL,
+    INDEX idx_rec_user_status (user_id, status),
+    INDEX idx_rec_priority (priority)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 10. Maintenance Tickets Table
+-- Hardware maintenance tickets, diagnostic logs, and service tracking
+CREATE TABLE IF NOT EXISTS maintenance_tickets (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    ticket_code VARCHAR(50) NOT NULL UNIQUE,
+    device_id BIGINT NOT NULL,
+    title VARCHAR(150) NOT NULL,
+    severity VARCHAR(20) NOT NULL DEFAULT 'MEDIUM', -- 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL'
+    description TEXT NOT NULL,
+    assigned_to VARCHAR(100) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'OPEN', -- 'OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    resolved_at TIMESTAMP NULL,
+    FOREIGN KEY (device_id) REFERENCES devices(id) ON DELETE CASCADE,
+    INDEX idx_ticket_device (device_id),
+    INDEX idx_ticket_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -34,3 +34,8 @@ Thumbs.db
 
 # Maven local repository cache
 .m2/
+
+# Local environment and secret configuration files
+.env
+.env.*
+db.local.properties

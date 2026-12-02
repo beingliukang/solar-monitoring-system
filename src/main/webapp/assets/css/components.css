@@ -7,7 +7,7 @@
 .card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   padding: 1.5rem;
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-smooth);
@@ -16,9 +16,9 @@
 }
 
 .card:hover {
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
   border-color: var(--border-hover);
-  transform: translateY(-2px);
+  transform: none;
 }
 
 .card-header {
@@ -149,7 +149,7 @@
 .chip-maintenance {
   background-color: var(--solar-amber-light);
   color: var(--solar-amber);
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  border: 1px solid color-mix(in srgb, var(--solar-amber) 38%, transparent);
 }
 
 .chip-dot {
@@ -184,6 +184,53 @@
 .severity-critical {
   background: var(--solar-rose-light);
   color: var(--solar-rose);
+}
+
+/* General Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  line-height: 1.2;
+}
+
+.badge-primary {
+  background: var(--solar-amber-light);
+  color: var(--solar-amber);
+  border: 1px solid color-mix(in srgb, var(--solar-amber) 38%, transparent);
+}
+
+.badge-success {
+  background: var(--solar-emerald-light);
+  color: var(--solar-emerald);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-info {
+  background: var(--solar-sky-light);
+  color: var(--solar-sky);
+  border: 1px solid rgba(14, 165, 233, 0.3);
+}
+
+.badge-warning {
+  background: var(--solar-amber-light);
+  color: var(--solar-amber);
+  border: 1px solid color-mix(in srgb, var(--solar-amber) 38%, transparent);
+}
+
+.badge-danger {
+  background: var(--solar-rose-light);
+  color: var(--solar-rose);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+}
+
+.badge-muted {
+  background: var(--bg-surface-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
 }
 
 /* Battery Gauge SVG Component */

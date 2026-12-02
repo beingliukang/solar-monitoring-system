@@ -13,6 +13,64 @@
         <jsp:include page="/WEB-INF/views/common/toast.jsp"/>
 
         <div class="content-body fade-in">
+            <!-- Live Active Tariff & Smart Energy Planner Banner -->
+            <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 0.9rem 1.4rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <span class="badge ${currentTariff.category.badgeClass}" style="font-size: 0.85rem; padding: 0.35rem 0.75rem;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px; vertical-align: middle;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <c:out value="${currentTariff.name}"/>: $<c:out value="${currentTariff.ratePerKwh}"/> / kWh
+                    </span>
+                    <span style="color: var(--text-muted); font-size: 0.85rem;">Active Rate Period (<c:out value="${currentTariff.formattedRange}"/>)</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.6rem;">
+                    <a href="${pageContext.request.contextPath}/homeowner/sustainability" class="btn btn-secondary" style="padding: 0.4rem 0.9rem; font-size: 0.85rem;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px; vertical-align: middle;"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        Savings &amp; CO2 Dashboard &rarr;
+                    </a>
+                    <a href="${pageContext.request.contextPath}/homeowner/recommendations" class="btn btn-primary" style="padding: 0.4rem 0.9rem; font-size: 0.85rem;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px; vertical-align: middle;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        Smart Planner (<c:out value="${recommendations != null ? recommendations.size() : 0}"/> Active)
+                    </a>
+                </div>
+            </div>
+
+            <!-- Smart Energy Planner Recommendation Highlights Widget -->
+            <c:if test="${not empty recommendations}">
+                <div class="card" style="margin-bottom: 1.5rem; border-left: 4px solid var(--solar-amber);">
+                    <div class="card-header" style="padding-bottom: 0.5rem;">
+                        <div class="card-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--solar-amber)" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                            Smart Energy Planner Recommendations
+                        </div>
+                        <a href="${pageContext.request.contextPath}/homeowner/recommendations" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.25rem 0.65rem;">View All Details</a>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; padding: 0.5rem 0;">
+                        <c:forEach var="rec" items="${recommendations}" end="2">
+                            <div style="background: var(--bg-app); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.9rem; display: flex; flex-direction: column; justify-content: space-between;">
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                                        <span class="badge ${rec.priority.badgeClass}" style="font-size: 0.72rem;"><c:out value="${rec.priority.label}"/></span>
+                                        <c:if test="${rec.estimatedSavings > 0}">
+                                            <span style="color: var(--solar-emerald); font-weight: 600; font-size: 0.8rem;">Est. Save: +$<c:out value="${rec.estimatedSavings}"/></span>
+                                        </c:if>
+                                    </div>
+                                    <h4 style="font-size: 0.92rem; margin: 0.25rem 0 0.4rem 0;"><c:out value="${rec.title}"/></h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0; line-height: 1.35;"><c:out value="${rec.reason}"/></p>
+                                </div>
+                                <div style="display: flex; justify-content: flex-end; margin-top: 0.75rem;">
+                                    <form method="POST" action="${pageContext.request.contextPath}/homeowner/recommendations" style="display: inline;">
+                                        <input type="hidden" name="csrfToken" value="${csrfToken}"/>
+                                        <input type="hidden" name="action" value="dismiss"/>
+                                        <input type="hidden" name="id" value="${rec.id}"/>
+                                        <button type="submit" class="btn btn-secondary" style="padding: 0.2rem 0.6rem; font-size: 0.75rem;">Dismiss</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </c:forEach>
+                    </div>
+                </div>
+            </c:if>
+
             <!-- Homeowner Real-time KPI Metric Cards -->
             <div class="grid-4">
                 <div class="card kpi-card">

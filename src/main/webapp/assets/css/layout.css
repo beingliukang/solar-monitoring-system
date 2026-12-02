@@ -24,7 +24,7 @@
 }
 
 .sidebar-header {
-  padding: 1.5rem 1.25rem;
+  padding: 1.35rem 1.25rem;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -40,7 +40,7 @@
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  box-shadow: 0 3px 10px rgba(198, 106, 18, 0.18);
 }
 
 .brand-text {
@@ -83,7 +83,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.65rem 0.85rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-secondary);
@@ -105,10 +105,10 @@
 }
 
 .nav-item.active {
-  background: var(--gradient-sunrise);
+  background: var(--solar-amber);
   color: #ffffff;
   font-weight: 600;
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+  box-shadow: 0 3px 10px rgba(198, 106, 18, 0.16);
 }
 
 .nav-item.active svg {
@@ -174,8 +174,8 @@
 .topbar {
   height: 68px;
   background-color: var(--header-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-subtle);
   position: sticky;
   top: 0;
@@ -321,9 +321,14 @@
   .sidebar {
     position: fixed;
     transform: translateX(-100%);
+    width: min(82vw, 280px);
+    box-shadow: var(--shadow-lg);
   }
   .sidebar.open {
     transform: translateX(0);
+  }
+  #sidebarToggleBtn {
+    display: inline-flex !important;
   }
   .grid-4, .grid-3, .grid-2 {
     grid-template-columns: 1fr;
@@ -333,5 +338,36 @@
   }
   .content-body {
     padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-body {
+    padding: 0.75rem 0.5rem;
+  }
+  .card {
+    padding: 1rem 0.85rem;
+    border-radius: var(--radius-md);
+  }
+  .kpi-number {
+    font-size: 1.5rem;
+  }
+  .table-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  .search-input-wrap {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-text {
+    font-size: 1rem;
+  }
+  .btn {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.8rem;
   }
 }

@@ -50,10 +50,15 @@ public final class DBConnection {
     private void initDataSource() {
         Properties props = loadProperties();
 
-        String driver = props.getProperty("db.driver", "com.mysql.cj.jdbc.Driver");
-        String url = props.getProperty("db.url", "jdbc:mysql://localhost:3306/solar_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC");
-        String username = props.getProperty("db.username", "root");
-        String password = props.getProperty("db.password", "root123");
+        // Support environment variables / system properties for secure database configuration
+        String driver = System.getenv("DB_DRIVER") != null ? System.getenv("DB_DRIVER")
+                : System.getProperty("db.driver", props.getProperty("db.driver", "com.mysql.cj.jdbc.Driver"));
+        String url = System.getenv("DB_URL") != null ? System.getenv("DB_URL")
+                : System.getProperty("db.url", props.getProperty("db.url", "jdbc:mysql://localhost:3306/solar_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"));
+        String username = System.getenv("DB_USERNAME") != null ? System.getenv("DB_USERNAME")
+                : System.getProperty("db.username", props.getProperty("db.username", "root"));
+        String password = System.getenv("DB_PASSWORD") != null ? System.getenv("DB_PASSWORD")
+                : System.getProperty("db.password", props.getProperty("db.password", "root123"));
 
         try {
             logger.info("Attempting primary database connection: {}", url);
@@ -151,6 +156,21 @@ public final class DBConnection {
                 executeSqlResource(conn, "database/schema.sql", isFallback);
                 logger.info("Bootstrapping seed.sql...");
                 executeSqlResource(conn, "database/seed.sql", isFallback);
+            } else {
+                // Check if enhanced tables (e.g. tariff_periods) exist
+                boolean enhancedTablesExist = false;
+                try (ResultSet rs = stmt.executeQuery("SELECT count(*) FROM tariff_periods")) {
+                    if (rs.next()) {
+                        enhancedTablesExist = true;
+                    }
+                } catch (SQLException checkEx) {
+                    enhancedTablesExist = false;
+                }
+                if (!enhancedTablesExist) {
+                    logger.info("Upgrading schema for enhanced tables (tariff_periods, energy_summaries, etc.)...");
+                    executeSqlResource(conn, "database/schema.sql", isFallback);
+                    executeSqlResource(conn, "database/seed.sql", isFallback);
+                }
             }
         } catch (Exception ex) {
             logger.warn("Database bootstrap check note: {}", ex.getMessage());

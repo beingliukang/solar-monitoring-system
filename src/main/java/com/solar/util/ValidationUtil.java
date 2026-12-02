@@ -77,4 +77,28 @@ public final class ValidationUtil {
             throw new ValidationException(fieldName + " must be between 0% and 100%.");
         }
     }
+
+    /**
+     * Validates tariff electricity rate per kWh (must be > 0 and reasonable, e.g. <= $5.00).
+     */
+    public static void validateTariffRate(Double rate) {
+        if (rate == null || rate <= 0.0 || rate > 5.0) {
+            throw new ValidationException("Electricity tariff rate must be between $0.0001 and $5.0000 per kWh.");
+        }
+    }
+
+    /**
+     * Validates maintenance ticket fields.
+     */
+    public static void validateMaintenanceTicket(String title, String description, String assignedTo) {
+        requireNonBlank(title, "Ticket Title");
+        if (title.trim().length() < 5 || title.trim().length() > 150) {
+            throw new ValidationException("Ticket title must be between 5 and 150 characters.");
+        }
+        requireNonBlank(description, "Ticket Description");
+        if (description.trim().length() < 10) {
+            throw new ValidationException("Description must contain at least 10 characters detailing the hardware issue.");
+        }
+        requireNonBlank(assignedTo, "Assigned Technician");
+    }
 }

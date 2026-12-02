@@ -223,8 +223,8 @@ function initCanvasParticles() {
         // Soft sun beam radial glow
         const grad = ctx.createRadialGradient(width * 0.8, height * 0.1, 10, width * 0.8, height * 0.1, width * 0.6);
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        grad.addColorStop(0, isDark ? 'rgba(245, 158, 11, 0.12)' : 'rgba(245, 158, 11, 0.18)');
-        grad.addColorStop(0.5, isDark ? 'rgba(251, 113, 133, 0.04)' : 'rgba(251, 113, 133, 0.08)');
+        grad.addColorStop(0, isDark ? 'rgba(217, 139, 38, 0.11)' : 'rgba(217, 139, 38, 0.16)');
+        grad.addColorStop(0.5, isDark ? 'rgba(115, 129, 107, 0.04)' : 'rgba(115, 129, 107, 0.07)');
         grad.addColorStop(1, 'transparent');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
@@ -233,7 +233,7 @@ function initCanvasParticles() {
         for (let p of particles) {
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fillStyle = p.amber ? `rgba(245, 158, 11, ${p.opacity})` : `rgba(251, 113, 133, ${p.opacity})`;
+            ctx.fillStyle = p.amber ? `rgba(217, 139, 38, ${p.opacity})` : `rgba(115, 129, 107, ${p.opacity})`;
             ctx.fill();
 
             p.y += p.speedY;

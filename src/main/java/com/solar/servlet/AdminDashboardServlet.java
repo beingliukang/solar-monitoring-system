@@ -29,6 +29,7 @@ public class AdminDashboardServlet extends HttpServlet {
     private EnergyService energyService;
     private AlertService alertService;
     private SettingsService settingsService;
+    private com.solar.service.MaintenanceService maintenanceService;
 
     @Override
     public void init() {
@@ -37,6 +38,7 @@ public class AdminDashboardServlet extends HttpServlet {
         this.energyService = new EnergyService();
         this.alertService = new AlertService();
         this.settingsService = new SettingsService();
+        this.maintenanceService = new com.solar.service.MaintenanceService();
     }
 
     @Override
@@ -45,6 +47,7 @@ public class AdminDashboardServlet extends HttpServlet {
         long activeUsers = userService.getActiveUserCount();
         long activeDevices = deviceService.getActiveDeviceCount();
         long totalDevices = deviceService.getTotalDeviceCount();
+        long openTickets = maintenanceService.getOpenTicketCount();
         Map<String, Object> summary = energyService.getSystemDashboardMetrics();
 
         // 2. Data Lists
@@ -52,6 +55,7 @@ public class AdminDashboardServlet extends HttpServlet {
         List<User> users = userService.getAllUsers();
         List<Alert> recentAlerts = alertService.getRecentGlobalAlerts(8);
         Map<String, String> settings = settingsService.getAllSettings();
+        List<com.solar.model.DeviceHealthScore> healthScores = maintenanceService.getAllDeviceHealthScores();
 
         // 3. Hourly Aggregations for Chart.js
         LocalDateTime startOfToday = LocalDate.now().atStartOfDay();
@@ -61,11 +65,13 @@ public class AdminDashboardServlet extends HttpServlet {
         req.setAttribute("activeUsers", activeUsers);
         req.setAttribute("activeDevices", activeDevices);
         req.setAttribute("totalDevices", totalDevices);
+        req.setAttribute("openTickets", openTickets);
         req.setAttribute("systemSummary", summary);
         req.setAttribute("devices", devices);
         req.setAttribute("users", users);
         req.setAttribute("recentAlerts", recentAlerts);
         req.setAttribute("settings", settings);
+        req.setAttribute("healthScores", healthScores);
         req.setAttribute("chartHourlyJson", JsonUtil.toJson(hourlyData));
 
         req.getRequestDispatcher("/WEB-INF/views/admin/dashboard.jsp").forward(req, resp);

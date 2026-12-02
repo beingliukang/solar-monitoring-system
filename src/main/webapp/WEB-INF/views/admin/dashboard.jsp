@@ -13,6 +13,27 @@
         <jsp:include page="/WEB-INF/views/common/toast.jsp"/>
 
         <div class="content-body fade-in">
+            <!-- Operational Quick Bar -->
+            <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 0.85rem 1.4rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                    <span style="font-weight: 600; font-size: 0.9rem;">Operations Center:</span>
+                    <a href="${pageContext.request.contextPath}/admin/maintenance" class="badge ${openTickets > 0 ? 'badge-danger' : 'badge-success'}" style="text-decoration: none; padding: 0.35rem 0.75rem; font-size: 0.82rem;">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px; vertical-align: middle;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                        <c:out value="${openTickets}"/> Open Maintenance Tickets
+                    </a>
+                </div>
+                <div style="display: flex; gap: 0.6rem;">
+                    <a href="${pageContext.request.contextPath}/admin/tariffs" class="btn btn-secondary" style="font-size: 0.82rem; padding: 0.35rem 0.8rem;">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px; vertical-align: middle;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        Manage Tariffs
+                    </a>
+                    <a href="${pageContext.request.contextPath}/admin/maintenance" class="btn btn-primary" style="font-size: 0.82rem; padding: 0.35rem 0.8rem;">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px; vertical-align: middle;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                        Maintenance Center &rarr;
+                    </a>
+                </div>
+            </div>
+
             <!-- Executive KPI Cards -->
             <div class="grid-4">
                 <div class="card kpi-card">

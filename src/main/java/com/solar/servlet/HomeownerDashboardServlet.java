@@ -28,12 +28,16 @@ public class HomeownerDashboardServlet extends HttpServlet {
     private DeviceService deviceService;
     private EnergyService energyService;
     private AlertService alertService;
+    private com.solar.service.RecommendationService recommendationService;
+    private com.solar.service.TariffService tariffService;
 
     @Override
     public void init() {
         this.deviceService = new DeviceService();
         this.energyService = new EnergyService();
         this.alertService = new AlertService();
+        this.recommendationService = new com.solar.service.RecommendationService();
+        this.tariffService = new com.solar.service.TariffService();
     }
 
     @Override
@@ -62,12 +66,18 @@ public class HomeownerDashboardServlet extends HttpServlet {
         LocalDateTime now = LocalDateTime.now();
         List<Map<String, Object>> hourlyData = energyService.getHourlyTelemetry(ownerId, null, startOfToday, now);
 
+        // 6. Smart Energy Planner Recommendations & Live Tariff
+        List<com.solar.model.Recommendation> recommendations = recommendationService.evaluateRecommendations(ownerId);
+        com.solar.model.TariffPeriod currentTariff = tariffService.getCurrentActiveTariff();
+
         req.setAttribute("summary", summary);
         req.setAttribute("devices", devices);
         req.setAttribute("primaryBattery", primaryBattery);
         req.setAttribute("unreadAlertsCount", unreadAlerts);
         req.setAttribute("recentAlerts", alerts);
         req.setAttribute("chartHourlyJson", JsonUtil.toJson(hourlyData));
+        req.setAttribute("recommendations", recommendations);
+        req.setAttribute("currentTariff", currentTariff);
 
         req.getRequestDispatcher("/WEB-INF/views/homeowner/dashboard.jsp").forward(req, resp);
     }

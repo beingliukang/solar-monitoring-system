@@ -30,6 +30,7 @@ public class EnergyService {
     private final StorageStatusDao storageStatusDao;
     private final AlertService alertService;
     private final SettingsService settingsService;
+    private final TariffService tariffService;
 
     public EnergyService() {
         this.energyReadingDao = new EnergyReadingDaoImpl();
@@ -37,6 +38,7 @@ public class EnergyService {
         this.storageStatusDao = new StorageStatusDaoImpl();
         this.alertService = new AlertService();
         this.settingsService = new SettingsService();
+        this.tariffService = new TariffService();
     }
 
     public EnergyService(EnergyReadingDao energyReadingDao, DeviceDao deviceDao,
@@ -47,6 +49,7 @@ public class EnergyService {
         this.storageStatusDao = storageStatusDao;
         this.alertService = alertService;
         this.settingsService = settingsService;
+        this.tariffService = new TariffService();
     }
 
     /**
@@ -94,7 +97,10 @@ public class EnergyService {
         LocalDateTime[] range = DateUtil.resolveDateRange(period, customFrom, customTo);
         List<Map<String, Object>> rows = energyReadingDao.getConsumptionReport(ownerId, range[0], range[1]);
 
-        double tariff = settingsService.getDoubleSetting("tariff_per_kwh", 0.18);
+        double tariff = tariffService.getCurrentActiveTariff().getRatePerKwh();
+        if (tariff <= 0.0) {
+            tariff = settingsService.getDoubleSetting("tariff_per_kwh", 0.18);
+        }
         for (Map<String, Object> row : rows) {
             double totalKwh = (double) row.get("totalKwh");
             double estimatedCost = totalKwh * tariff;
